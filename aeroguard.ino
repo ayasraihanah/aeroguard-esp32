@@ -80,7 +80,19 @@ void reconnect_mqtt() {
     }
   }
 }
+void callback(char* topic, byte* payload, unsigned int length) {
+  String pesan = "";
+  for (int i = 0; i < length; i++) {
+    pesan += (char)payload[i];
+  }
 
+  if (pesan == "off" || pesan == "OFF") {
+    modeSimulasi = false; // Kembali baca sensor asli
+  } else {
+    suhuSimulasi = pesan.toFloat(); // Ubah teks jadi angka suhu
+    modeSimulasi = true;            // Aktifkan suhu bohongan
+  }
+}
 void setup() {
   Serial.begin(115200);
   pinMode(LED_HIJAU, OUTPUT);
