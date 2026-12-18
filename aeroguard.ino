@@ -72,6 +72,7 @@ void reconnect_mqtt() {
     if (mqttClient.connect(clientId.c_str())) {
       Serial.println("TERHUBUNG!");
       mqttClient.publish(topic_status, "{\"system\":\"ONLINE\", \"msg\":\"AEROGUARD Ready\"}");
+      mqttClient.subscribe(topic_test);
     } else {
       Serial.print("Gagal, rc=");
       Serial.print(mqttClient.state());
