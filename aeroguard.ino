@@ -16,6 +16,9 @@ const int mqtt_port     = 1883;
 // Topik MQTT untuk AEROGUARD
 const char* topic_telemetry = "aeroguard/aya26/sensor/data";
 const char* topic_status    = "aeroguard/aya26/system/status";
+const char* topic_test = "aeroguard/aya26/test/simulasi";
+bool modeSimulasi = false;
+float suhuSimulasi = 0.0;
 
 
 // --- PIN ESP32 ---
