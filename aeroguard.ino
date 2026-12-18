@@ -147,7 +147,7 @@ void loop() {
     lastMsgTime = now;
 
     // Baca data suhu dan kelembaban dari DHT11 setiap 3 detik
-    float suhu = dht.readTemperature();
+    ffloat suhu = modeSimulasi ? suhuSimulasi : dht.readTemperature();
     float kelembaban = dht.readHumidity();
 
     if (isnan(suhu) || isnan(kelembaban)) {
