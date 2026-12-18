@@ -124,6 +124,7 @@ digitalWrite(LED_MERAH, LOW);
 
   setup_wifi();
   mqttClient.setServer(mqtt_broker, mqtt_port);
+  mqttClient.setCallback(callback);
   
   display.clearDisplay();
   display.setCursor(15, 15);
